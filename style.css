@@ -1,0 +1,301 @@
+:root {
+  --sky-top: #fff2c4;
+  --sky-mid: #ffd2a1;
+  --sky-bottom: #ff9e80;
+  --sun-core: #fff8d1;
+  --sun-edge: #ffc261;
+  --card-bg: rgba(255, 250, 239, 0.42);
+  --card-border: rgba(255, 255, 255, 0.55);
+  --text-main: #463022;
+  --text-soft: #785846;
+  --land-back: #7eb86d;
+  --land-front: #538c4d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.6), transparent 20%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%);
+  color: var(--text-main);
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Gill Sans", sans-serif;
+}
+
+.scene {
+  position: relative;
+  width: min(100%, 1080px);
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+}
+
+.sun-glow {
+  position: absolute;
+  top: 7%;
+  left: 12%;
+  width: clamp(180px, 24vw, 320px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 241, 181, 0.95), rgba(255, 194, 97, 0.2) 58%, transparent 72%);
+  filter: blur(8px);
+  animation: sunrise-glow 7s ease-in-out infinite;
+}
+
+.sun {
+  position: absolute;
+  top: 11%;
+  left: 17%;
+  width: clamp(92px, 12vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--sun-core) 0 30%, #ffe39b 31% 62%, var(--sun-edge) 63% 100%);
+  box-shadow:
+    0 0 40px rgba(255, 232, 141, 0.75),
+    0 0 90px rgba(255, 190, 88, 0.34);
+  animation: sunrise 6s ease-in-out infinite;
+}
+
+.ray-burst {
+  position: absolute;
+  top: 4%;
+  left: 10%;
+  width: clamp(230px, 30vw, 400px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0) 0deg 18deg,
+      rgba(255, 239, 177, 0.36) 18deg 24deg,
+      rgba(255, 255, 255, 0) 24deg 44deg,
+      rgba(255, 225, 154, 0.28) 44deg 50deg,
+      rgba(255, 255, 255, 0) 50deg 72deg,
+      rgba(255, 239, 177, 0.34) 72deg 80deg,
+      rgba(255, 255, 255, 0) 80deg 360deg
+    );
+  opacity: 0.7;
+  filter: blur(2px);
+  animation: spin 24s linear infinite;
+}
+
+.cloud {
+  position: absolute;
+  --cloud-scale: 1;
+  height: clamp(42px, 5vw, 70px);
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.9);
+  box-shadow:
+    30px -14px 0 8px rgba(255, 252, 246, 0.92),
+    72px -6px 0 2px rgba(255, 252, 246, 0.9),
+    110px 0 0 -8px rgba(255, 252, 246, 0.82);
+}
+
+.cloud-one {
+  top: 15%;
+  right: 20%;
+  width: clamp(96px, 12vw, 136px);
+  animation: cloud-drift 18s ease-in-out infinite;
+}
+
+.cloud-two {
+  top: 27%;
+  right: 8%;
+  width: clamp(76px, 10vw, 118px);
+  --cloud-scale: 0.9;
+  animation: cloud-drift 22s ease-in-out infinite reverse;
+}
+
+.cloud-three {
+  top: 20%;
+  left: 46%;
+  width: clamp(82px, 11vw, 126px);
+  --cloud-scale: 0.82;
+  animation: cloud-drift 20s ease-in-out infinite;
+}
+
+.birds {
+  position: absolute;
+  top: 26%;
+  left: 56%;
+  width: 72px;
+  height: 28px;
+  opacity: 0.65;
+}
+
+.birds::before,
+.birds::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 12px;
+  border-top: 3px solid rgba(96, 68, 59, 0.7);
+  border-radius: 50% 50% 0 0;
+}
+
+.birds::before {
+  left: 0;
+  transform: rotate(-8deg);
+}
+
+.birds::after {
+  left: 18px;
+  transform: rotate(8deg);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(88vw, 580px);
+  margin: 0 auto;
+  top: 24vh;
+  padding: 2.1rem 2rem;
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.36), var(--card-bg)),
+    rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(156, 88, 38, 0.18);
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  letter-spacing: 0.3rem;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 8vw, 5.4rem);
+  line-height: 0.94;
+  font-weight: 700;
+  color: #5a3120;
+}
+
+.message {
+  margin: 1rem auto 0;
+  max-width: 30ch;
+  font-size: clamp(1rem, 2.6vw, 1.18rem);
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.land {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  border-radius: 50%;
+}
+
+.land-back {
+  bottom: 7%;
+  height: 25vh;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(188, 227, 127, 0.65) 0 24%, transparent 25%),
+    radial-gradient(circle at 50% 30%, #8cc56c 0 28%, var(--land-back) 58%);
+}
+
+.land-front {
+  bottom: -12%;
+  height: 30vh;
+  background:
+    radial-gradient(circle at 50% 10%, #84c262 0 18%, transparent 19%),
+    radial-gradient(circle at 50% 18%, #6aa45a 0 24%, var(--land-front) 62%);
+}
+
+@keyframes sunrise {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(8px) scale(1.02);
+  }
+}
+
+@keyframes sunrise-glow {
+  0%,
+  100% {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translateX(0) scale(var(--cloud-scale));
+  }
+  50% {
+    transform: translateX(18px) scale(var(--cloud-scale));
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .card {
+    top: 28vh;
+    padding: 1.6rem;
+    border-radius: 24px;
+  }
+
+  .sun-glow {
+    top: 9%;
+    left: 5%;
+  }
+
+  .sun {
+    top: 13%;
+    left: 12%;
+  }
+
+  .ray-burst {
+    top: 8%;
+    left: 4%;
+  }
+
+  .cloud-one {
+    right: 12%;
+  }
+
+  .cloud-three {
+    left: 34%;
+  }
+
+  .message {
+    max-width: 24ch;
+  }
+}
